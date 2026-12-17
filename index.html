@@ -180,11 +180,23 @@ h2 { font-size: clamp(1.8rem, 4vw, 2.7rem); letter-spacing: 0.01em; margin-top: 
 .count { font: 0.85rem var(--mono); color: var(--muted); margin-top: 1rem; }
 
 .index { margin-top: 1rem; border-top: 2px solid var(--line); }
-.index li { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 0.25rem 1.5rem; padding: 1.15rem 0; border-bottom: 1px solid var(--rule); }
-.index .cat { grid-row: 1 / span 2; font: 700 0.8rem var(--mono); letter-spacing: 0.1em; color: var(--accent-text); text-transform: uppercase; padding-top: 0.2rem; }
+.index li { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 0.25rem 1.5rem; padding: 1.15rem 0; border-bottom: 1px solid var(--rule); }
+.index .cat { grid-row: auto; font: 700 0.8rem var(--mono); letter-spacing: 0.1em; color: var(--accent-text); text-transform: uppercase; padding-top: 0.2rem; }
 .index h3 { font-size: 1.1rem; }
 .index p { color: var(--muted); max-width: 46rem; }
-@media (max-width: 36rem) { .index li { grid-template-columns: 1fr; } .index .cat { grid-row: auto; } }
+.index .lede { color: var(--text); margin-top: 0.35rem; }
+.facts { margin: 0.9rem 0 0; display: grid; gap: 0.6rem; max-width: 52rem; }
+.facts div { display: grid; grid-template-columns: 5.5rem 1fr; gap: 0.25rem 1rem; padding-top: 0.6rem; border-top: 1px solid var(--rule); }
+.facts dt { font: 700 0.72rem var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-text); padding-top: 0.2rem; }
+.facts dd { margin: 0; color: var(--muted); }
+.grp { font: 800 0.95rem var(--sans); letter-spacing: 0.16em; text-transform: uppercase; margin: 2.25rem 0 0; }
+.grp + table.skills { margin-top: 0.75rem; }
+table.skills td { overflow-wrap: anywhere; }
+table.skills th { text-transform: none; letter-spacing: 0.02em; font-size: 0.9rem; width: 15rem; }
+table.skills.wide th[scope="row"] { width: 16rem; }
+table.skills.wide thead th { text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.75rem; color: var(--muted); width: auto; border-bottom: 2px solid var(--line); }
+table.skills.wide { min-width: 44rem; margin-top: 0; }
+@media (max-width: 36rem) { .index li { grid-template-columns: 1fr; } .facts div { grid-template-columns: 1fr; } table.skills th { width: 8.5rem; } table.skills.wide th[scope="row"] { width: 9rem; } }
 
 table { width: 100%; border-collapse: collapse; margin-top: 2rem; border: 2px solid var(--line); }
 th, td { text-align: left; padding: 1rem 1.25rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
@@ -367,6 +379,30 @@ tr.ai th, tr.ai td { color: var(--accent-text); }
     </div>
   </section>
 
+  <section id="problems" aria-labelledby="problems-h">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="dim">Problems I solve</p>
+        <h2 id="problems-h">What gets fixed, and how</h2>
+      </div>
+      <div class="scroll reveal" tabindex="0" role="region" aria-label="Problems I solve, scrollable">
+        <table class="skills wide">
+          <thead><tr><th scope="col">Problem</th><th scope="col">How I solve it</th><th scope="col">Where it shows up</th></tr></thead>
+          <tbody>
+<tr><th scope="row">Manual, repeated data entry</th><td>Integrations and sync jobs that move data between systems once, reconcile it, and stop people retyping.</td><td>ERP sync, shop-floor system, lead capture</td></tr>
+<tr><th scope="row">Slow responses to customers</th><td>An AI assistant that answers first and hands over cleanly, plus auto-replies with sensible waiting rules.</td><td>Messaging platform, lead capture</td></tr>
+<tr><th scope="row">Data trapped in a vendor</th><td>Re-runnable migrations with reconciled totals, and self-hosted replacements the company owns.</td><td>ERP migrations, messaging, mail, files</td></tr>
+<tr><th scope="row">Being found by buyers</th><td>Prerendered pages, structured data, local-language versions, fast pages and a daily content pipeline.</td><td>Manufacturer site, content pipeline</td></tr>
+<tr><th scope="row">Hand-made engineering output</th><td>Rules-driven tools that generate drawings and CAD files from the design tables.</td><td>Product configurator</td></tr>
+<tr><th scope="row">Fragile hosting</th><td>Containers, automated TLS, tested backups with off-site copies, monitoring and a secrets vault.</td><td>Self-hosted platform</td></tr>
+<tr><th scope="row">Scaling a community tool</th><td>Multi-tenant services, a web dashboard and CI around every part.</td><td>Community-management platform</td></tr>
+<tr><th scope="row">Privacy of company data</th><td>Self-hosted models and tools where the content must not leave the company.</td><td>Inbox management, identity and files</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
   <section id="ai" aria-labelledby="ai-h">
     <div class="wrap">
       <div class="reveal">
@@ -411,8 +447,8 @@ tr.ai th, tr.ai td { color: var(--accent-text); }
     <div class="wrap">
       <div class="reveal">
         <p class="dim">Work</p>
-        <h2 id="work-h">Projects at a glance</h2>
-        <p class="sec-lead">A broad view of what I've built and run. The details stay private; the scope is real.</p>
+        <h2 id="work-h">Case files</h2>
+        <p class="sec-lead">What each project is for, the problem behind it, what I built and what it runs on. Names and internal details stay private.</p>
       </div>
       <div class="filters" id="filters" role="group" aria-labelledby="filter-label" hidden>
         <p class="filter-label" id="filter-label">Filter projects by category</p>
@@ -426,28 +462,46 @@ tr.ai th, tr.ai td { color: var(--accent-text); }
           <button class="filter" type="button" data-filter="Products" aria-pressed="false">Products</button>
         </div>
       </div>
-      <p class="count" id="count" role="status">Showing 20 projects</p>
+      <p class="count" id="count" role="status">Showing 19 projects</p>
       <ul class="index" id="projects" role="list">
-        <li data-cat="Platforms"><p class="cat">Platforms</p><h3>Community-management platform</h3><p>A multi-service system with a bot, an API, a web dashboard and a desktop companion app, used by hundreds of online communities.</p></li>
-        <li data-cat="Platforms"><p class="cat">Platforms</p><h3>Support and moderation bots</h3><p>Customised support-ticket tooling, moderation features and roster bots for gaming organisations.</p></li>
-        <li data-cat="Platforms"><p class="cat">Platforms</p><h3>Developer tooling</h3><p>A published API wrapper package and integrations with third-party community-management services.</p></li>
-        <li data-cat="Business systems"><p class="cat">Business</p><h3>Legacy ERP modernisation</h3><p>A long-running ERP rebuilt as a modern web application on a relational database.</p></li>
-        <li data-cat="Business systems"><p class="cat">Business</p><h3>Shop-floor operations system</h3><p>Process capture, tracking and reporting for a manufacturing plant.</p></li>
-        <li data-cat="Business systems"><p class="cat">Business</p><h3>ERP deployments and migrations</h3><p>Open-source ERP stood up for multiple businesses, with data migrated from older systems and reconciled.</p></li>
-        <li data-cat="Business systems"><p class="cat">Business</p><h3>Multi-tenant ERP</h3><p>An ERP product designed for small and medium businesses.</p></li>
-        <li data-cat="Web"><p class="cat">Web</p><h3>Manufacturer website</h3><p>A multilingual site with a content system, search optimisation, structured data and analytics.</p></li>
-        <li data-cat="Web"><p class="cat">Web</p><h3>Regional market site</h3><p>A dedicated site and enquiry flow for the Australian market.</p></li>
-        <li data-cat="Web"><p class="cat">Web</p><h3>Interactive product configurator</h3><p>Sizing rules and engineering data turned into a guided tool.</p></li>
-        <li data-cat="Web"><p class="cat">Web</p><h3>Online payments</h3><p>A hosted checkout built on a payment gateway.</p></li>
-        <li data-cat="AI and automation"><p class="cat">AI + auto</p><h3>Customer messaging platform</h3><p>A shared chat inbox with an AI assistant for support.</p></li>
-        <li data-cat="AI and automation"><p class="cat">AI + auto</p><h3>Content pipeline</h3><p>Automated research, drafting and reporting for a blog.</p></li>
-        <li data-cat="AI and automation"><p class="cat">AI + auto</p><h3>Email marketing</h3><p>Campaign tooling built into the messaging platform.</p></li>
-        <li data-cat="AI and automation"><p class="cat">AI + auto</p><h3>Lead capture</h3><p>Enquiries from B2B marketplaces answered automatically and routed to the team.</p></li>
-        <li data-cat="AI and automation"><p class="cat">AI + auto</p><h3>Inbox management</h3><p>Self-hosted email with AI-assisted triage.</p></li>
-        <li data-cat="Infrastructure"><p class="cat">Infra</p><h3>Self-hosted platform</h3><p>Containerised services behind a reverse proxy with TLS, automated backups to object storage, file-integrity monitoring and a hardened firewall.</p></li>
-        <li data-cat="Infrastructure"><p class="cat">Infra</p><h3>Identity and files</h3><p>A central identity provider with single sign-on, plus private file sharing and document editing.</p></li>
-        <li data-cat="Products"><p class="cat">Products</p><h3>Email-sending SaaS</h3><p>A subscription product for sending email through existing mailboxes.</p></li>
-        <li data-cat="Products"><p class="cat">Products</p><h3>GCSE revision platform</h3><p>A free study resource for students.</p></li>
+        <li data-cat="Platforms"><p class="cat">Platforms</p><div><h3>Community-management platform</h3><p class="lede">Run and moderate large online communities: staff tooling, logging, support and per-community configuration. Used by 500+ communities.</p>
+          <dl class="facts"><div><dt>Problem</dt><dd>Communities need consistent moderation and staff tooling, and a one-off bot per server does not scale to hundreds.</dd></div><div><dt>Built</dt><dd>A multi-tenant system made of a chat bot, a REST API, a web dashboard for per-community settings and a desktop companion app, with CI pipelines for the builds.</dd></div><div><dt>Stack</dt><dd>Python (discord.py), Go (Fiber), SvelteKit, MongoDB, Tauri, GitHub Actions</dd></div></dl></div></li>
+        <li data-cat="Platforms"><p class="cat">Platforms</p><div><h3>Roster, support and moderation bots</h3><p class="lede">Keep rosters, ranks and training progress in sync for gaming organisations, and port moderation features between community tools.</p>
+          <dl class="facts"><div><dt>Problem</dt><dd>Rosters and ranks change constantly and are tedious to keep accurate by hand.</dd></div><div><dt>Built</dt><dd>Bots that read and update a roster board through its API and handle support tickets, moderation and cross-division operations. I use a published API client for the board instead of hand-rolled HTTP.</dd></div><div><dt>Stack</dt><dd>Node.js (ESM), discord.js v14, Python, Docker</dd></div></dl></div></li>
+        <li data-cat="Platforms"><p class="cat">Platforms</p><div><h3>Developer tooling</h3><p class="lede">Let other developers talk to a third-party board service from Node without learning its API quirks.</p>
+          <dl class="facts"><div><dt>Problem</dt><dd>The service has tier checks, revision conflicts and burst limits that are easy to trip over.</dd></div><div><dt>Built</dt><dd>A published npm package (pure ESM) that wraps the API, plus integrations with clan-management services.</dd></div><div><dt>Stack</dt><dd>JavaScript (pure ESM), npm, REST APIs</dd></div></dl></div></li>
+        <li data-cat="Business systems"><p class="cat">Business systems</p><div><h3>Legacy ERP modernisation</h3><p class="lede">Replace an ageing vendor-hosted ERP with a web application the company controls, so it can be extended and hosted on its own terms.</p>
+          <dl class="facts"><div><dt>Problem</dt><dd>The old system was tied to its vendor and hard to extend, yet staff relied on its exact behaviour.</dd></div><div><dt>Built</dt><dd>A Django and PostgreSQL port that matches the old system&#x27;s behaviour module by module, quirks included. Each module passes a fixed check list before the next starts. Sign-in goes through the company identity provider.</dd></div><div><dt>Stack</dt><dd>Python, Django 5, PostgreSQL, Docker, OIDC single sign-on</dd></div></dl></div></li>
+        <li data-cat="Business systems"><p class="cat">Business systems</p><div><h3>Shop-floor operations system</h3><p class="lede">Capture production steps on the factory floor and report on them, replacing manual record keeping.</p>
+          <dl class="facts"><div><dt>Problem</dt><dd>Typing material and recipe data by hand invites mistakes and gaps in the record.</dd></div><div><dt>Built</dt><dd>A FastAPI and React application that pulls material and recipe data from the ERP, records each process step as it happens and supports reporting. Sign-in via company SSO, with passkeys and passwords as other options.</dd></div><div><dt>Stack</dt><dd>Python (FastAPI), PostgreSQL, React, Vite, OIDC, WebAuthn</dd></div></dl></div></li>
+        <li data-cat="Business systems"><p class="cat">Business systems</p><div><h3>ERP deployments and migrations</h3><p class="lede">Stand up open-source ERP for separate companies and move their history across without losing a single total.</p>
+          <dl class="facts"><div><dt>Problem</dt><dd>Purchasing and stock data was locked in a hosted SaaS ERP, and India GST rules had to be handled correctly from day one.</dd></div><div><dt>Built</dt><dd>ERPNext with India compliance, run as separate stacks per company. Re-runnable import scripts keyed on the source IDs (so a second run skips finished rows), with totals and stock reconciled exactly. An hourly sync job and a small custom app feed data in from the older system.</dd></div><div><dt>Stack</dt><dd>ERPNext (Frappe), Python, MariaDB, Docker, cron</dd></div></dl></div></li>
+        <li data-cat="Business systems"><p class="cat">Business systems</p><div><h3>Multi-tenant ERP</h3><p class="lede">An ERP product for small and medium Indian businesses, where many companies share one system.</p>
+          <dl class="facts"><div><dt>Problem</dt><dd>Small businesses need an ERP that fits their size, and a shared system must keep each tenant&#x27;s data strictly separate.</dd></div><div><dt>Built</dt><dd>A multi-tenant application with tenant isolation and a type-safe API from database to screen.</dd></div><div><dt>Stack</dt><dd>Next.js, tRPC, Prisma, PostgreSQL</dd></div></dl></div></li>
+        <li data-cat="Web"><p class="cat">Web</p><div><h3>Manufacturer website</h3><p class="lede">Win and serve industrial buyers worldwide: product catalogue, content, enquiries and search visibility.</p>
+          <dl class="facts"><div><dt>Problem</dt><dd>Buyers search in many languages, content editors need to publish without a deploy, and the site must be found.</dd></div><div><dt>Built</dt><dd>A React site with a built-in CMS, server-side prerendering for search engines, multiple language versions (including right-to-left Arabic) through a lightweight translator, structured data, privacy-friendly analytics through a first-party path, a daily backup with an off-site copy and object storage for uploads.</dd></div><div><dt>Stack</dt><dd>React, Vite, Node.js, SQLite, JSON-LD, Cloudflare R2, Umami</dd></div></dl></div></li>
+        <li data-cat="Web"><p class="cat">Web</p><div><h3>Regional market site</h3><p class="lede">A dedicated site and quote flow for the Australian market.</p>
+          <dl class="facts"><div><dt>Problem</dt><dd>The Australian market needed its own domain and a simple quote request, feeding the same enquiry pipeline as every other market.</dd></div><div><dt>Built</dt><dd>A separate Next.js site. Its quote form posts to the main CMS over the internal network, so every enquiry lands in one place.</dd></div><div><dt>Stack</dt><dd>Next.js 16, Node.js, Cloudflare DNS, Docker</dd></div></dl></div></li>
+        <li data-cat="Web"><p class="cat">Web</p><div><h3>Interactive product configurator</h3><p class="lede">Let staff pick a fitting type and each end connection, then generate the drawings for it.</p>
+          <dl class="facts"><div><dt>Problem</dt><dd>Producing drawings for each variant by hand from a dimensions spreadsheet is slow and error-prone.</dd></div><div><dt>Built</dt><dd>A staff-only tool that applies the sizing rules from the engineering design table and produces PDF drawings plus STEP CAD files for the assembly and each part, bundled in a ZIP. Access uses one-time email codes.</dd></div><div><dt>Stack</dt><dd>Node.js, spreadsheet-driven rules, PDF and STEP generation</dd></div></dl></div></li>
+        <li data-cat="Web"><p class="cat">Web</p><div><h3>Online payments</h3><p class="lede">Take card payments for any amount from business customers, with their tax details captured at checkout.</p>
+          <dl class="facts"><div><dt>Problem</dt><dd>Customers needed a quick way to pay an arbitrary invoice amount online.</dd></div><div><dt>Built</dt><dd>A standalone merchant-hosted checkout on a payment gateway. It was tested in sandbox first, then switched to live.</dd></div><div><dt>Stack</dt><dd>Node.js, SQLite, PayU, Docker</dd></div></dl></div></li>
+        <li data-cat="AI and automation"><p class="cat">AI and automation</p><div><h3>Customer messaging platform</h3><p class="lede">One shared inbox for customer chats, with an AI assistant that answers first and hands over to a person.</p>
+          <dl class="facts"><div><dt>Problem</dt><dd>Customer conversations were spread across tools, replies were slow and the data sat with a paid vendor.</dd></div><div><dt>Built</dt><dd>A self-hosted shared inbox (an open-source support platform extended by me) connected to WhatsApp, with a Claude-based assistant, replacing a paid SaaS for cost, answer quality and data ownership. It also has an email-campaign module with segments, scheduled sends and an AI writing helper.</dd></div><div><dt>Stack</dt><dd>Ruby on Rails, Sidekiq, PostgreSQL, WhatsApp gateway API, Claude API, Docker</dd></div></dl></div></li>
+        <li data-cat="AI and automation"><p class="cat">AI and automation</p><div><h3>Lead capture and auto-reply</h3><p class="lede">Turn enquiries from B2B marketplaces, the website and LinkedIn into WhatsApp conversations quickly.</p>
+          <dl class="facts"><div><dt>Problem</dt><dd>Leads arrive in several places and can wait too long, and there is no point auto-messaging someone who is already talking to the team.</dd></div><div><dt>Built</dt><dd>A small service that receives each enquiry, waits a set time, checks whether the buyer has already messaged, and sends a reply only if they have not.</dd></div><div><dt>Stack</dt><dd>Node.js (no dependencies), SQLite, webhooks</dd></div></dl></div></li>
+        <li data-cat="AI and automation"><p class="cat">AI and automation</p><div><h3>AI content pipeline</h3><p class="lede">Publish useful, accurate blog content every day without a writer in the loop.</p>
+          <dl class="facts"><div><dt>Problem</dt><dd>Regular, accurate content is time-consuming, and AI text can drift into claims the company cannot back up.</dd></div><div><dt>Built</dt><dd>A daily job that picks a topic from keyword research, skips topics already covered, reads the top search results, drafts from an approved fact sheet, runs automated SEO and quality checks and publishes through a webhook. Backlink research runs daily and a Search Console report weekly.</dd></div><div><dt>Stack</dt><dd>Python, Claude, Semrush data, Google Search Console, cron</dd></div></dl></div></li>
+        <li data-cat="AI and automation"><p class="cat">AI and automation</p><div><h3>Inbox management</h3><p class="lede">Triage and draft replies for a busy shared inbox.</p>
+          <dl class="facts"><div><dt>Problem</dt><dd>A busy shared inbox needs sorting and drafting, and sending message content to an outside AI provider was not acceptable.</dd></div><div><dt>Built</dt><dd>A self-hosted AI inbox assistant wired to a language model running on company hardware, so message content stays inside the company.</dd></div><div><dt>Stack</dt><dd>Next.js, Google APIs, self-hosted LLM, Docker</dd></div></dl></div></li>
+        <li data-cat="Infrastructure"><p class="cat">Infrastructure</p><div><h3>Self-hosted platform</h3><p class="lede">Run every service on infrastructure the company owns, with predictable cost and full control of data.</p>
+          <dl class="facts"><div><dt>Problem</dt><dd>Many tools each need hosting, TLS, backups and monitoring, and they have to be run consistently.</dd></div><div><dt>Built</dt><dd>Containerised services behind a reverse proxy with automatic TLS and Cloudflare in front. Deployments are automated and databases are backed up daily with integrity checks, local retention and an off-site copy. File-integrity monitoring, a hardened firewall, disk alerts and a central secrets vault round it out.</dd></div><div><dt>Stack</dt><dd>Docker Swarm, Dokploy, Traefik, Cloudflare, Linux, Bash, cron</dd></div></dl></div></li>
+        <li data-cat="Infrastructure"><p class="cat">Infrastructure</p><div><h3>Identity, files and mail</h3><p class="lede">One sign-in for staff, private document storage and company email.</p>
+          <dl class="facts"><div><dt>Problem</dt><dd>Staff needed one secure sign-in, private document storage and company email without relying on consumer services.</dd></div><div><dt>Built</dt><dd>A central identity provider with passwordless email-code sign-in that other apps use over OIDC, private file sharing with in-browser document editing, and a self-hosted mail server with webmail.</dd></div><div><dt>Stack</dt><dd>Authentik, Nextcloud, OnlyOffice, Stalwart, Roundcube, OIDC</dd></div></dl></div></li>
+        <li data-cat="Products"><p class="cat">Products</p><div><h3>Email-sending SaaS</h3><p class="lede">A subscription product for sending email through a person&#x27;s existing Gmail mailboxes.</p>
+          <dl class="facts"><div><dt>Problem</dt><dd>Sending through mailboxes people already use keeps messages coming from the sender&#x27;s own address.</dd></div><div><dt>Built</dt><dd>A web app and API for connecting mailboxes and sending through them.</dd></div><div><dt>Stack</dt><dd>Gmail API, web application</dd></div></dl></div></li>
+        <li data-cat="Products"><p class="cat">Products</p><div><h3>GCSE revision platform</h3><p class="lede">A free study resource for GCSE students.</p>
+          <dl class="facts"><div><dt>Problem</dt><dd>Students should not have to pay for good revision material.</dd></div><div><dt>Built</dt><dd>A free revision site that students can use without an account.</dd></div><div><dt>Stack</dt><dd>Web application</dd></div></dl></div></li>
       </ul>
     </div>
   </section>
@@ -456,19 +510,51 @@ tr.ai th, tr.ai td { color: var(--accent-text); }
     <div class="wrap">
       <div class="reveal">
         <p class="dim">Stack</p>
-        <h2 id="stack-h">Schedule of tools</h2>
+        <h2 id="stack-h">Skills in depth</h2>
+        <p class="sec-lead">What I use each tool for, not just that I have touched it.</p>
       </div>
-      <table class="reveal">
-        <caption class="sr-only">Tools by category</caption>
-        <tbody>
-          <tr><th scope="row">Languages</th><td>Python / TypeScript / JavaScript / Go / SQL</td></tr>
-          <tr><th scope="row">Frontend</th><td>React / SvelteKit / Next.js / Vite / Tauri</td></tr>
-          <tr><th scope="row">Backend</th><td>FastAPI / Django / Node.js / Fiber / tRPC</td></tr>
-          <tr><th scope="row">Data</th><td>PostgreSQL / MySQL / MongoDB / SQLite / Prisma</td></tr>
-          <tr class="ai"><th scope="row">AI</th><td>LLM APIs / prompt and tool design / coding agents</td></tr>
-          <tr><th scope="row">Infrastructure</th><td>Docker / Swarm / Traefik / Cloudflare / Linux / CI/CD</td></tr>
-        </tbody>
-      </table>
+            <div class="reveal"><h3 class="grp">Backend and APIs</h3>
+      <table class="skills"><tbody>
+<tr><th scope="row">Python</th><td>FastAPI and Django services, Discord bots, data pipelines, automation scripts.</td></tr>
+<tr><th scope="row">Go</th><td>Fiber REST API backing a multi-tenant bot platform.</td></tr>
+<tr><th scope="row">Node.js</th><td>CMS and APIs, webhook services, a published npm client, dependency-free workers.</td></tr>
+<tr><th scope="row">PostgreSQL / SQLite / MongoDB / MariaDB</th><td>Schema design, migrations, reconciled data loads, backups.</td></tr>
+      </tbody></table></div>
+      <div class="reveal"><h3 class="grp">Frontend and apps</h3>
+      <table class="skills"><tbody>
+<tr><th scope="row">React and Vite</th><td>Shop-floor tool and manufacturer site.</td></tr>
+<tr><th scope="row">SvelteKit</th><td>Web dashboard for a bot platform.</td></tr>
+<tr><th scope="row">Next.js</th><td>Regional market site and a multi-tenant ERP.</td></tr>
+<tr><th scope="row">Tauri</th><td>Desktop companion app.</td></tr>
+<tr><th scope="row">Accessibility</th><td>I design to WCAG AA targets: semantic HTML, keyboard operation, contrast and reduced-motion support.</td></tr>
+      </tbody></table></div>
+      <div class="reveal"><h3 class="grp">ERP and business systems</h3>
+      <table class="skills"><tbody>
+<tr><th scope="row">ERPNext / Frappe</th><td>Deployments, India GST compliance, custom apps.</td></tr>
+<tr><th scope="row">Migration engineering</th><td>Idempotent import scripts, reconciliation, hourly sync jobs.</td></tr>
+<tr><th scope="row">Django ERP rewrite</th><td>Behaviour-for-behaviour port with a per-module check list.</td></tr>
+      </tbody></table></div>
+      <div class="reveal"><h3 class="grp">AI and automation</h3>
+      <table class="skills"><tbody>
+<tr class="ai"><th scope="row">LLM APIs (Claude)</th><td>Customer assistant, content drafting, email writing helper.</td></tr>
+<tr class="ai"><th scope="row">Prompt and tool design</th><td>Grounding on approved fact sheets, retrieval of business data, guard rails.</td></tr>
+<tr class="ai"><th scope="row">Self-hosted models</th><td>Private inbox triage where data must stay in-house.</td></tr>
+<tr class="ai"><th scope="row">Coding agents</th><td>I build and maintain systems with agents, with tests and review as the guard rails.</td></tr>
+<tr class="ai"><th scope="row">Workflow automation</th><td>Webhooks, queues, cron jobs, lead routing.</td></tr>
+      </tbody></table></div>
+      <div class="reveal"><h3 class="grp">Infrastructure and security</h3>
+      <table class="skills"><tbody>
+<tr><th scope="row">Docker, Swarm, Traefik</th><td>Deployments, automatic TLS, reverse proxying.</td></tr>
+<tr><th scope="row">Cloudflare</th><td>DNS, proxying, object storage, access control.</td></tr>
+<tr><th scope="row">Identity</th><td>OIDC single sign-on, passwordless codes, passkeys.</td></tr>
+<tr><th scope="row">Operations</th><td>Backups with integrity checks, retention and off-site copies, monitoring, firewalling, secrets handling.</td></tr>
+      </tbody></table></div>
+      <div class="reveal"><h3 class="grp">Practice</h3>
+      <table class="skills"><tbody>
+<tr><th scope="row">Branch, PR and review</th><td>Small changes, review bots on every PR, CI before merge.</td></tr>
+<tr><th scope="row">Testing</th><td>End-to-end checks on auth flows and data migrations.</td></tr>
+<tr><th scope="row">Read-only by default</th><td>Integrations that only read from systems of record unless writing is the point.</td></tr>
+      </tbody></table></div>
     </div>
   </section>
 
